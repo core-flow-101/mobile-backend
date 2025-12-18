@@ -21,7 +21,7 @@ public class UserService {
     
     @Transactional
     public AuthResponse register(RegisterRequest request) {
-        // Проверка существования пользователя
+
         if (userRepository.existsByUsername(request.getUsername())) {
             throw new RuntimeException("Username already exists");
         }
@@ -30,7 +30,7 @@ public class UserService {
             throw new RuntimeException("Email already exists");
         }
         
-        // Создание нового пользователя
+
         User user = new User();
         user.setUsername(request.getUsername());
         user.setEmail(request.getEmail());
@@ -38,7 +38,7 @@ public class UserService {
         
         user = userRepository.save(user);
         
-        // Генерация JWT токена
+
         String token = jwtUtil.generateToken(user.getUsername());
         
         return new AuthResponse(token, "Bearer", user.getUsername(), user.getEmail());
